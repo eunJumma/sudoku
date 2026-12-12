@@ -329,6 +329,7 @@ document.addEventListener('keydown',e=>{
 for(const x of $('lv').children)x.setAttribute('aria-pressed',+x.dataset.n===blanks);
 showStats();newGame();
 }
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
 </html>
