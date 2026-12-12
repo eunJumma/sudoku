@@ -174,6 +174,7 @@ function put(v){
   cur[sel]=v;
   if(v&&v!==sol[sel])say('앗, '+jo(v,'은','는')+' 여기 안 맞아요','bad');
   else say(v?'좋아요!':'지웠어요','ok');
+  if(v){if(v!==sol[sel])sfx(false);else if(!cur.every((x,i)=>x===sol[i]))sfx(true)}
   if(cur.every((x,i)=>x===sol[i]))return win();
   if(v&&v===sol[sel]){
     const nx=cur.findIndex((x,i)=>i>sel&&!x),fst=cur.indexOf(0);
@@ -224,6 +225,21 @@ function crowd(){
       g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.05,st+0.15);g.gain.exponentialRampToValueAtTime(0.0001,en);
       o.connect(vf);vf.connect(g);g.connect(out);o.start(st);o.stop(en+0.05);
     }
+  }catch(e){}
+}
+function tone(f,st,dur,type,vol){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,st);
+  g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.02);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);
+  o.connect(g);g.connect(ac.destination);o.start(st);o.stop(st+dur+0.05);
+}
+function sfx(good){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime+0.01;
+    if(good){tone(880,t,0.25,'sine',0.35);tone(1318.5,t+0.1,0.4,'sine',0.3)}
+    else{tone(330,t,0.22,'triangle',0.35);tone(247,t+0.16,0.35,'triangle',0.35)}
   }catch(e){}
 }
 function speak(t){
