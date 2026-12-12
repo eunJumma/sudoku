@@ -15,7 +15,8 @@
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1a1a1a,#f2f2f2);--main:light-dark(#1f4e9c,#7fa8ec);--soft:light-dark(#e8eefb,#232a38);--pick:light-dark(#ffd9a8,#6b4310);--acc:#ff8a00;--bad:light-dark(#d4202c,#ff6b72);--line:light-dark(#1a1a1a,#d8d8d8);--thin:light-dark(#b8b8b8,#555)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Gulim,"굴림",sans-serif;overflow-x:clip}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Gulim,"굴림",sans-serif;touch-action:manipulation}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,26 +24,28 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 </head>
 <body>
 <style>
-header{background:#132a5e;color:#fff;padding:10px 8px 12px;text-align:center}
+header{position:relative;background:#132a5e;color:#fff;padding:8px 8px 10px;text-align:center}
 header p{margin:4px 0;white-space:nowrap;letter-spacing:-1px;font-size:clamp(16px,5.7vw,34px);font-weight:bold;line-height:1.3}
 header p span{display:inline-block;color:#fff;font-weight:900;text-shadow:0 2px 1px rgba(0,0,0,.7),0 0 8px rgba(255,210,63,.85),0 0 16px rgba(255,170,0,.5);animation:pop 1.4s ease-in-out infinite}
 header p .nm{font-size:1.25em;color:#fff3b0}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-main{max-width:560px;margin:0 auto;padding:8px 14px 12px}
-.lv{display:flex;gap:8px;max-width:460px;margin:12px auto 0}
-.lv button{flex:1;min-height:clamp(42px,6.5vh,56px);font-size:21px;border:3px solid var(--main);background:var(--bg);color:var(--main);border-radius:12px;font-weight:bold}
+main{max-width:560px;margin:0 auto;padding:8px 8px 8px}
+.opts{display:flex;gap:14px;margin:8px auto 0}
+.lv{display:flex;gap:6px;flex:2}
+#lv{flex:3}
+.lv button{flex:1;padding:0 2px;min-height:clamp(40px,6vh,52px);font-size:19px;border:3px solid var(--main);background:var(--bg);color:var(--main);border-radius:12px;font-weight:bold}
 .lv button[aria-pressed=true]{background:var(--main);color:var(--bg)}
-#msg{min-height:2.8em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:1.4;font-weight:bold;margin:0 0 8px}
-#msg.bad{color:var(--bad)}#msg.ok{color:var(--main)}
+#msg{display:none;position:absolute;left:6px;right:6px;top:6px;min-height:calc(100% - 12px);z-index:5;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.4;font-weight:bold;padding:8px 10px;background:#fffbe6;color:var(--main);border:4px solid var(--acc);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
+#msg.on{display:flex}
 </style>
 <header>
 <p><span><b class="nm">이정분</b> 여사님 으랏차차 화이팅!!!</span></p>
+<div id="msg" role="status"></div>
 </header>
 <main>
-<div id="msg"></div>
 
 <style>
-#board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px;background:var(--thin);border:5px solid var(--line);border-radius:10px;overflow:hidden;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1;font-size:clamp(44px,13vw,72px)}
+#board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px;background:var(--thin);border:5px solid var(--line);border-radius:10px;overflow:hidden;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1;font-size:clamp(44px,13vw,72px)}
 .ln{position:absolute;background:var(--line);pointer-events:none;z-index:1}
 .c{border:0;background:var(--bg);color:var(--main);font-size:inherit;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:0}
 .c.g{color:var(--ink);cursor:default}
@@ -55,12 +58,12 @@ main{max-width:560px;margin:0 auto;padding:8px 14px 12px}
 <div id="board" role="grid" aria-label="스도쿠 판"></div>
 
 <style>
-.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:12px auto 0}
-.pad button{min-height:clamp(52px,9vh,80px);font-size:clamp(32px,5.5vh,44px);font-weight:bold;border:0;border-radius:14px;background:var(--main);color:var(--bg)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px auto 0}
+.pad button{padding:0;min-height:clamp(50px,8vh,72px);font-size:clamp(32px,5.5vh,44px);font-weight:bold;border:0;border-radius:14px;background:var(--main);color:var(--bg)}
 .pad button:active{transform:scale(.96)}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:460px;margin:10px auto 0}
-.tools button{min-height:clamp(46px,7vh,62px);font-size:22px;font-weight:bold;border:3px solid var(--main);border-radius:14px;background:var(--bg);color:var(--main)}
-.tools button.big{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#1a1a1a}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px auto 0}
+.tools button{padding:0 2px;min-height:clamp(44px,6.5vh,58px);font-size:21px;font-weight:bold;border:3px solid var(--main);border-radius:14px;background:var(--bg);color:var(--main)}
+.tools button.big{background:var(--acc);border-color:var(--acc);color:#1a1a1a}
 .rec{max-width:460px;margin:18px auto 0;padding:14px;border-top:3px solid var(--soft);display:flex;justify-content:space-around;text-align:center;font-size:18px}
 .rec b{display:block;font-size:36px;color:var(--main)}
 </style>
@@ -68,8 +71,9 @@ main{max-width:560px;margin:0 auto;padding:8px 14px 12px}
 <div class="tools">
 <button id="del">지우기</button>
 <button id="hint">힌트 보기</button>
-<button id="new" class="big">새 문제 풀기</button>
+<button id="new" class="big">새 문제</button>
 </div>
+<div class="opts">
 <div class="lv" id="sz">
 <button data-s="4" aria-pressed="true">4×4</button>
 <button data-s="6" aria-pressed="false">6×6</button>
@@ -78,6 +82,7 @@ main{max-width:560px;margin:0 auto;padding:8px 14px 12px}
 <button data-l="0" aria-pressed="true">쉬움</button>
 <button data-l="1" aria-pressed="false">보통</button>
 <button data-l="2" aria-pressed="false">어려움</button>
+</div>
 </div>
 </main>
 
@@ -145,11 +150,13 @@ function showStats(){}
 function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function startClock(){clearInterval(tick);start=Date.now()}
 
-function say(t,cls){msg.textContent=t;msg.className=cls||'';fit()}
+// 아래 안내 줄은 없앴고, 힌트 설명만 머리 띠 위에 잠깐 띄웁니다 (누르면 닫힘)
+function say(t,cls){if(cls==='hint'&&t){msg.textContent=t;msg.className='on'}else{msg.textContent='';msg.className=''}}
+msg.addEventListener('click',()=>say(''));
 function fit(){
   board.style.width='';board.style.fontSize=Math.round(board.offsetWidth*0.6/N)+'px';
   const over=document.documentElement.scrollHeight-innerHeight;
-  if(over>0)board.style.width=Math.max(170,board.offsetWidth-over-2)+'px';
+  if(over>0)board.style.width=Math.max(170,board.offsetWidth-over-4)+'px';
   board.style.fontSize=Math.round(board.offsetWidth*0.6/N)+'px';
 }
 addEventListener('resize',fit);addEventListener('load',fit);
@@ -185,7 +192,7 @@ function newGame(){
   giv=make();cur=giv.slice();done=false;hk=-1;
   sel=cur.indexOf(0);
   draw();startClock();
-  say('');
+  say('');fit();
 }
 
 function put(v){
@@ -333,23 +340,23 @@ $('hint').addEventListener('click',()=>{
   const wrong=cur[t]?'주황 칸의 지금 숫자는 맞지 않아요. ':'';
   if(p&&p.h===t){
     hk=-1;
-    if(hstep===1){draw();say(wrong+'주황 칸은 '+lo(p.u.n)+' 봤을 때 어떤 숫자가 들어갈까요?','ok')}
-    else if(hstep===2){draw();say(p.u.n+'에 이미 '+list(p.u,t,p.k)+' 있어요. 1부터 '+N+'까지 중에 빠진 숫자는 뭘까요?','ok')}
-    else{cur[t]=sol[t];hkey='';say('여기는 '+jo(sol[t],'이에요','예요'),'ok');if(cur.every((x,j)=>x===sol[j]))return win();draw()}
+    if(hstep===1){draw();say(wrong+'주황 칸은 '+lo(p.u.n)+' 봤을 때 어떤 숫자가 들어갈까요?','hint')}
+    else if(hstep===2){draw();say(p.u.n+'에 이미 '+list(p.u,t,p.k)+' 있어요. 1부터 '+N+'까지 중에 빠진 숫자는 뭘까요?','hint')}
+    else{cur[t]=sol[t];hkey='';say('여기는 '+jo(sol[t],'이에요','예요'),'hint');if(cur.every((x,j)=>x===sol[j]))return win();draw()}
   }else if(p){
     const st=p.steps,hs=st.map(s=>s.h);hk=hs;
     const rel=h=>{const dr=row(h)-row(t),dc=col(h)-col(t);if(dc===0&&dr===-1)return'윗칸';if(dc===0&&dr===1)return'아랫칸';if(dr===0&&Math.abs(dc)===1)return hs.some(x=>x!==h&&row(x)===row(t)&&Math.abs(col(x)-col(t))===1)?(dc<0?'왼쪽 칸':'오른쪽 칸'):'옆칸';if(Math.abs(dr)===1&&Math.abs(dc)===1)return'대각선 칸';return''};
     const nm=h=>rel(h)||desc(h,p.k);
-    if(hstep===1){draw();say(wrong+'초록 칸에는 어떤 숫자가 들어갈까요? 그러면 주황 칸의 숫자도 알 수 있겠죠?','ok')}
-    else if(hstep===2){draw();say(st.map((s,n)=>(st.length===1?'초록 칸':nm(s.h))+'은 '+s.u.n+'에 '+list(s.u,s.h,s.k)+(n<st.length-1?' 있고':' 있어요.')).join(', ')+' 빠진 숫자를 초록 칸에 넣어 보세요.','ok')}
-    else{for(const s of st)cur[s.h]=sol[s.h];hk=-1;hkey='';draw();say('초록 칸을 채워 드렸어요. 이제 주황 칸도 같은 방법으로 생각해 보세요!','ok')}
+    if(hstep===1){draw();say(wrong+'초록 칸에는 어떤 숫자가 들어갈까요? 그러면 주황 칸의 숫자도 알 수 있겠죠?','hint')}
+    else if(hstep===2){draw();say(st.map((s,n)=>(st.length===1?'초록 칸':nm(s.h))+'은 '+s.u.n+'에 '+list(s.u,s.h,s.k)+(n<st.length-1?' 있고':' 있어요.')).join(', ')+' 빠진 숫자를 초록 칸에 넣어 보세요.','hint')}
+    else{for(const s of st)cur[s.h]=sol[s.h];hk=-1;hkey='';draw();say('초록 칸을 채워 드렸어요. 이제 주황 칸도 같은 방법으로 생각해 보세요!','hint')}
   }else{
     hk=-1;
     const s=seen(t),left=nums().filter(v=>!s.includes(v));
-    if(hstep===1){draw();say(wrong+'주황 칸의 가로줄·세로줄·네모칸을 함께 보세요. '+(s.length?'이미 '+s.slice(0,-1).join(', ')+(s.length>1?', ':'')+jo(s[s.length-1],'이','가')+' 있어요.':''),'ok')}
-    else if(hstep===2&&left.length>1){draw();say('그러면 여기는 '+left.join(' 아니면 ')+' 중 하나예요. 다른 줄도 같이 보세요.','ok')}
-    else if(hstep===2){draw();say('그러면 남는 숫자는 딱 하나뿐이에요! 어떤 숫자일까요?','ok')}
-    else{cur[t]=sol[t];hkey='';say('여기는 '+jo(sol[t],'이에요','예요'),'ok');if(cur.every((x,j)=>x===sol[j]))return win();draw()}
+    if(hstep===1){draw();say(wrong+'주황 칸의 가로줄·세로줄·네모칸을 함께 보세요. '+(s.length?'이미 '+s.slice(0,-1).join(', ')+(s.length>1?', ':'')+jo(s[s.length-1],'이','가')+' 있어요.':''),'hint')}
+    else if(hstep===2&&left.length>1){draw();say('그러면 여기는 '+left.join(' 아니면 ')+' 중 하나예요. 다른 줄도 같이 보세요.','hint')}
+    else if(hstep===2){draw();say('그러면 남는 숫자는 딱 하나뿐이에요! 어떤 숫자일까요?','hint')}
+    else{cur[t]=sol[t];hkey='';say('여기는 '+jo(sol[t],'이에요','예요'),'hint');if(cur.every((x,j)=>x===sol[j]))return win();draw()}
   }
 });
 $('new').addEventListener('click',newGame);
