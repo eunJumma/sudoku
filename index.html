@@ -238,8 +238,8 @@ function sfx(good){
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();
     if(ac.state==='suspended')ac.resume();
     const t=ac.currentTime+0.01;
-    if(good){tone(880,t,0.25,'sine',0.35);tone(1318.5,t+0.1,0.4,'sine',0.3)}
-    else{tone(330,t,0.22,'triangle',0.35);tone(247,t+0.16,0.35,'triangle',0.35)}
+    if(good){tone(1318.5,t,0.6,'sine',0.4);tone(2637,t,0.25,'sine',0.08);tone(1046.5,t+0.32,0.9,'sine',0.4);tone(2093,t+0.32,0.3,'sine',0.08)}
+    else{tone(1000,t,0.08,'square',0.12);tone(1000,t+0.12,0.08,'square',0.12)}
   }catch(e){}
 }
 function speak(t){
