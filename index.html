@@ -238,7 +238,8 @@ function sfx(good){
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();
     if(ac.state==='suspended')ac.resume();
     const t=ac.currentTime+0.01;
-    if(good){tone(988,t,0.45,'sine',0.4,1318.5);tone(1976,t,0.2,'sine',0.07,2637);tone(1318.5,t+0.3,0.9,'sine',0.4,880);tone(2637,t+0.3,0.3,'sine',0.07,1760)}
+    const bell=(f,s,d,v)=>{tone(f,s,d,'sine',v);tone(f*2,s,d*0.4,'sine',v*0.25);tone(f*3,s,d*0.2,'sine',v*0.1)};
+    if(good){bell(659,t,0.7,0.35);bell(523,t+0.35,1.0,0.35)}
     else{tone(150,t,0.5,'square',0.13);tone(156,t,0.5,'sawtooth',0.1)}
   }catch(e){}
 }
