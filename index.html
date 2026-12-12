@@ -66,7 +66,6 @@ main{max-width:560px;margin:0 auto;padding:14px 14px 22px}
 <div class="tools">
 <button id="del">지우기</button>
 <button id="hint">힌트 보기</button>
-<button id="reset" style="grid-column:1/-1">처음부터 다시</button>
 <button id="new" class="big">새 문제 풀기</button>
 </div>
 <div class="lv" id="lv">
@@ -307,7 +306,6 @@ $('hint').addEventListener('click',()=>{
     else{cur[t]=sol[t];hkey='';say('여기는 '+jo(sol[t],'이에요','예요'),'ok');if(cur.every((x,j)=>x===sol[j]))return win();draw()}
   }
 });
-$('reset').addEventListener('click',()=>{if(done)return;cur=giv.slice();sel=cur.indexOf(0);hk=-1;draw();say('처음 모양으로 돌아왔어요')});
 $('new').addEventListener('click',newGame);
 $('again').addEventListener('click',()=>{$('win').classList.remove('on');newGame()});
 $('lv').addEventListener('click',e=>{
