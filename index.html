@@ -30,9 +30,8 @@ header p span{display:inline-block;color:#fff;font-weight:900;text-shadow:0 2px 
 header p .nm{font-size:1.25em;color:#fff3b0}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 main{max-width:560px;margin:0 auto;padding:8px 8px 8px}
-.opts{display:flex;gap:14px;margin:8px auto 0}
-.lv{display:flex;gap:6px;flex:2}
-#lv{flex:3}
+.opts{display:flex;flex-direction:column;gap:8px;margin:8px auto 0}
+.lv{display:flex;gap:8px}
 .lv button{flex:1;padding:0 2px;min-height:clamp(40px,6vh,52px);font-size:19px;border:3px solid var(--main);background:var(--bg);color:var(--main);border-radius:12px;font-weight:bold}
 .lv button[aria-pressed=true]{background:var(--main);color:var(--bg)}
 #msg{display:none;position:absolute;left:6px;right:6px;top:6px;min-height:calc(100% - 12px);z-index:5;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.4;font-weight:bold;padding:8px 10px;background:#fffbe6;color:var(--main);border:4px solid var(--acc);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer}
@@ -155,7 +154,7 @@ function say(t,cls){if(cls==='hint'&&t){msg.textContent=t;msg.className='on'}els
 msg.addEventListener('click',()=>say(''));
 function fit(){
   board.style.width='';board.style.fontSize=Math.round(board.offsetWidth*0.6/N)+'px';
-  const over=document.documentElement.scrollHeight-innerHeight;
+  const over=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom)-innerHeight;
   if(over>0)board.style.width=Math.max(170,board.offsetWidth-over-4)+'px';
   board.style.fontSize=Math.round(board.offsetWidth*0.6/N)+'px';
 }

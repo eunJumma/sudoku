@@ -1,5 +1,5 @@
 // 오프라인용: 인터넷이 되면 새 파일을 받아 저장하고, 안 되면 저장해 둔 파일을 씁니다.
-const CACHE='sudoku-v4';
+const CACHE='sudoku-v5';
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
